@@ -1,0 +1,37 @@
+---
+import "../styles/parchment.css";
+import { site } from "../site.config";
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={Astro.props.description ?? site.description} />
+    <title>{Astro.props.title} — {site.name}</title>
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+  </head>
+  <body>
+    <div class="parchment-wrapper">
+      <div class="parchment-paper">
+        <nav class="site-nav">
+          <a href={import.meta.env.BASE_URL} class="site-title">{site.name}</a>
+          <ul class="nav-links">
+            <li><a href={import.meta.env.BASE_URL}>随笔</a></li>
+            <li><a href={`${import.meta.env.BASE_URL}about`}>关于</a></li>
+          </ul>
+        </nav>
+        <slot />
+        <footer class="site-footer">
+          <p>{site.name} &middot; {site.description}</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
